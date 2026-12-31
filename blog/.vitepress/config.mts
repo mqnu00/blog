@@ -18,6 +18,11 @@ const mode = process.env.NODE_ENV_TEST === 'true' ? 'test' : process.env.NODE_EN
 console.log(mode)
 dotenv.config({
   path: path.resolve(process.cwd(), `./blog/.env.${mode}`),
+  quiet: true,
+})
+dotenv.config({
+  path: path.resolve(process.cwd(), './blog/.env.local'),
+  quiet: true,
 })
 
 const POSTS_DIR = path.resolve(__dirname, '..', 'posts')

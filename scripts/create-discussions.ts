@@ -10,6 +10,11 @@ import { GraphQLClient } from 'graphql-request'
 const mode = process.env.NODE_ENV || 'development'
 dotenv.config({
   path: path.resolve(process.cwd(), `./blog/.env.${mode}`),
+  quiet: true,
+})
+dotenv.config({
+  path: path.resolve(process.cwd(), './blog/.env.local'),
+  quiet: true,
 })
 
 async function createGithubClient(token: string, proxyUrl?: string) {
@@ -33,7 +38,12 @@ async function createGithubClient(token: string, proxyUrl?: string) {
 
 async function main() {
   const token = process.env.GITHUB_TOKEN || ''
-  const proxyUrl = process.env.Local === '1' ? process.env.VITE_GITHUB_PROXY : undefined
+  if (!token) {
+    console.error('缺少 GITHUB_TOKEN，请在 blog/.env.local 中配置')
+    process.exit(1)
+  }
+
+  const proxyUrl = process.env.GITHUB_PROXY || undefined
   const client = await createGithubClient(token, proxyUrl)
   const sdk = getSdk(client)
 
